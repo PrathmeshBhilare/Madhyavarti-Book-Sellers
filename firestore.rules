@@ -1,0 +1,138 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.role == 'admin' ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && userDoc().role == 'admin')
+      );
+    }
+
+    function isStaffOrAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.role in ['admin', 'staff'] ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && userDoc().role in ['admin', 'staff'])
+      );
+    }
+
+    // Users: customers may read/update their own profile, but cannot elevate their own role.
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isStaffOrAdmin();
+      allow create: if isOwner(userId) && request.resource.data.role == 'customer';
+      allow update: if (isOwner(userId) && request.resource.data.role == resource.data.role) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Public Catalogue Collections: public read for active items, admin/staff write
+    match /books/{bookId} {
+      allow read: if resource.data.isActive == true || isStaffOrAdmin();
+      allow write: if isStaffOrAdmin();
+    }
+
+    match /categories/{categoryId} {
+      allow read: if resource.data.isActive == true || isStaffOrAdmin();
+      allow write: if isStaffOrAdmin();
+    }
+
+    match /authors/{authorId} {
+      allow read: if resource.data.isActive == true || isStaffOrAdmin();
+      allow write: if isStaffOrAdmin();
+    }
+
+    match /publishers/{publisherId} {
+      allow read: if resource.data.isActive == true || isStaffOrAdmin();
+      allow write: if isStaffOrAdmin();
+    }
+
+    match /banners/{bannerId} {
+      allow read: if resource.data.isActive == true || isStaffOrAdmin();
+      allow write: if isStaffOrAdmin();
+    }
+
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Customer-owned Cart & Wishlist
+    match /carts/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    match /wishlists/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // Orders: Customers read their own orders; creation and verified updates happen via trusted backend/admin.
+    match /orders/{orderId} {
+      allow read: if isStaffOrAdmin() || (isAuthenticated() && resource.data.userId == request.auth.uid);
+      allow create: if false; // Created via trusted Cloud Function (createOrder)
+      allow update: if isStaffOrAdmin();
+      allow delete: if false;
+    }
+
+    // Payments, Reservations, Inventory Logs, Imports, Notifications: strictly trusted server / admin
+    match /payments/{paymentId} {
+      allow read: if isStaffOrAdmin() || (isAuthenticated() && resource.data.userId == request.auth.uid);
+      allow write: if false;
+    }
+
+    match /reservations/{reservationId} {
+      allow read: if isStaffOrAdmin();
+      allow write: if false;
+    }
+
+    match /inventoryTransactions/{txId} {
+      allow read, create: if isStaffOrAdmin();
+      allow update, delete: if false;
+    }
+
+    match /imports/{importId} {
+      allow read, write: if isStaffOrAdmin();
+    }
+
+    match /notifications/{notificationId} {
+      allow read: if isStaffOrAdmin() || (isAuthenticated() && resource.data.userId == request.auth.uid);
+      allow write: if false;
+    }
+
+    // Coupons: admin/staff manage; customers validate through server-side calculation
+    match /coupons/{couponId} {
+      allow read: if isStaffOrAdmin();
+      allow write: if isAdmin();
+    }
+
+    // Reviews: public read for approved reviews; authenticated users may create unapproved reviews
+    match /reviews/{reviewId} {
+      allow read: if resource.data.isApproved == true || isStaffOrAdmin() || (isAuthenticated() && resource.data.userId == request.auth.uid);
+      allow create: if isAuthenticated()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.isApproved == false
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5;
+      allow update: if isStaffOrAdmin();
+      allow delete: if isAdmin() || (isAuthenticated() && resource.data.userId == request.auth.uid);
+    }
+
+    // Enquiries: anyone may submit; staff/admin read and manage
+    match /enquiries/{enquiryId} {
+      allow create: if request.resource.data.status == 'new';
+      allow read, update: if isStaffOrAdmin();
+      allow delete: if isAdmin();
+    }
+  }
+}
