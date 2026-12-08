@@ -32,14 +32,14 @@ export function PrivacyPolicyPage() {
       sections={SECTIONS}
     >
       <section id="overview" className="space-y-3 scroll-mt-32">
-        <h2 className="font-serif text-2xl font-medium text-forest">
+        <h2 className="font-serif text-2xl font-medium text-wine">
           1. Overview &amp; Data Fiduciary Details
         </h2>
         <p className="text-sm leading-relaxed text-charcoal">
           This website is operated by <strong>Madhyavarti Book Sellers</strong>, an independent
           bookstore and stationery retailer located at{' '}
           <strong>{DEMO_STORE_SETTINGS.storeAddress}</strong> (Phone:{' '}
-          <a href="tel:7397860548" className="font-medium text-forest underline">
+          <a href="tel:7397860548" className="font-medium text-wine underline">
             {DEMO_STORE_SETTINGS.supportPhone}
           </a>
           , Instagram: {DEMO_STORE_SETTINGS.instagramHandle}).
@@ -56,7 +56,7 @@ export function PrivacyPolicyPage() {
       </section>
 
       <section id="visitor-data" className="space-y-3 border-t border-stone pt-7 scroll-mt-32">
-        <h2 className="font-serif text-2xl font-medium text-forest">
+        <h2 className="font-serif text-2xl font-medium text-wine">
           2. Information Collected from Visitors
         </h2>
         <p className="text-sm leading-relaxed text-charcoal">
@@ -80,7 +80,7 @@ export function PrivacyPolicyPage() {
       </section>
 
       <section id="form-data" className="space-y-3 border-t border-stone pt-7 scroll-mt-32">
-        <h2 className="font-serif text-2xl font-medium text-forest">
+        <h2 className="font-serif text-2xl font-medium text-wine">
           3. Personal Information Collected Through Forms
         </h2>
         <p className="text-sm leading-relaxed text-charcoal">
@@ -110,7 +110,7 @@ export function PrivacyPolicyPage() {
       </section>
 
       <section id="purposes" className="space-y-3 border-t border-stone pt-7 scroll-mt-32">
-        <h2 className="font-serif text-2xl font-medium text-forest">
+        <h2 className="font-serif text-2xl font-medium text-wine">
           4. Purpose of Collecting Customer Information
         </h2>
         <p className="text-sm leading-relaxed text-charcoal">
@@ -132,7 +132,7 @@ export function PrivacyPolicyPage() {
       </section>
 
       <section id="storage-security" className="space-y-3 border-t border-stone pt-7 scroll-mt-32">
-        <h2 className="font-serif text-2xl font-medium text-forest">
+        <h2 className="font-serif text-2xl font-medium text-wine">
           5. How Personal Data Is Stored &amp; Protected
         </h2>
         <ul className="list-disc space-y-2 pl-5 text-sm text-warm-grey">
@@ -154,13 +154,13 @@ export function PrivacyPolicyPage() {
       </section>
 
       <section id="third-parties" className="space-y-3 border-t border-stone pt-7 scroll-mt-32">
-        <h2 className="font-serif text-2xl font-medium text-forest">
+        <h2 className="font-serif text-2xl font-medium text-wine">
           6. Third-Party Service Providers &amp; Integrations
         </h2>
         <p className="text-sm leading-relaxed text-charcoal">
           Below is an accurate disclosure of external services referenced in this platform:
         </p>
-        <div className="space-y-3 rounded-xl border border-stone bg-parchment/50 p-4 text-sm">
+        <div className="space-y-3 rounded-xl border border-stone bg-offwhite p-4 text-sm">
           <div>
             <p className="font-semibold text-charcoal">Currently Active Frontend Services</p>
             <ul className="mt-1.5 list-disc space-y-1 pl-5 text-warm-grey">
@@ -209,7 +209,7 @@ export function PrivacyPolicyPage() {
       </section>
 
       <section id="retention" className="space-y-3 border-t border-stone pt-7 scroll-mt-32">
-        <h2 className="font-serif text-2xl font-medium text-forest">
+        <h2 className="font-serif text-2xl font-medium text-wine">
           7. Data Retention &amp; Deletion Practices
         </h2>
         <p className="text-sm leading-relaxed text-warm-grey">
@@ -224,7 +224,7 @@ export function PrivacyPolicyPage() {
           When personal data is no longer required or upon a valid erasure request (subject to
           statutory retention obligations), we delete or anonymise the record. Browser-stored cart
           and wishlist items can be deleted immediately from your device via our{' '}
-          <Link to="/cookie-policy" className="font-medium text-forest underline">
+          <Link to="/cookie-policy" className="font-medium text-wine underline">
             Cookie Policy controls
           </Link>
           .
@@ -232,7 +232,7 @@ export function PrivacyPolicyPage() {
       </section>
 
       <section id="dpdp-rights" className="space-y-3 border-t border-stone pt-7 scroll-mt-32">
-        <h2 className="font-serif text-2xl font-medium text-forest">
+        <h2 className="font-serif text-2xl font-medium text-wine">
           8. Your Rights Under Applicable Indian Data Protection Laws
         </h2>
         <p className="text-sm leading-relaxed text-charcoal">
@@ -268,10 +268,10 @@ export function PrivacyPolicyPage() {
       </section>
 
       <section id="consent-withdrawal" className="space-y-4 border-t border-stone pt-7 scroll-mt-32">
-        <h2 className="font-serif text-2xl font-medium text-forest">
+        <h2 className="font-serif text-2xl font-medium text-wine">
           9. Consent Withdrawal &amp; Interactive Rights Portal
         </h2>
-        <div className="flex flex-col justify-between gap-4 rounded-xl border border-stone bg-parchment/55 p-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-4 rounded-xl border border-stone bg-offwhite p-4 sm:flex-row sm:items-center">
           <div className="text-xs text-warm-grey">
             <p className="font-semibold text-charcoal">Current Optional Consent Status</p>
             <p className="mt-0.5">
@@ -288,15 +288,15 @@ export function PrivacyPolicyPage() {
       </section>
 
       <section id="grievance" className="space-y-3 border-t border-stone pt-7 scroll-mt-32">
-        <h2 className="font-serif text-2xl font-medium text-forest">
+        <h2 className="font-serif text-2xl font-medium text-wine">
           10. Contact Details for Privacy Enquiries &amp; Grievances
         </h2>
-        <div className="rounded-xl border border-stone bg-parchment/45 p-5 text-sm">
+        <div className="rounded-xl border border-stone bg-offwhite p-5 text-sm">
           <p className="font-semibold text-charcoal">Madhyavarti Book Sellers</p>
           <p className="mt-1 text-warm-grey">{DEMO_STORE_SETTINGS.storeAddress}</p>
           <p className="mt-1 text-warm-grey">
             Phone:{' '}
-            <a href="tel:7397860548" className="font-medium text-forest underline">
+            <a href="tel:7397860548" className="font-medium text-wine underline">
               {DEMO_STORE_SETTINGS.supportPhone}
             </a>
           </p>

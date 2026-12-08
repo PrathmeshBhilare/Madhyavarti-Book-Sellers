@@ -7,11 +7,11 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-forest-soft text-forest border border-forest/20',
-        burgundy: 'bg-burgundy-soft text-burgundy border border-burgundy/25',
-        brass: 'bg-brass-soft text-brass-ink border border-brass/35',
-        neutral: 'bg-parchment-deep text-warm-grey border border-stone',
-        outline: 'border border-stone-strong text-warm-grey',
+        default: 'bg-wine-soft text-wine border border-wine/20',
+        wine: 'bg-wine text-white border border-wine',
+        marigold: 'bg-marigold-soft text-marigold-ink border border-marigold/40',
+        neutral: 'bg-soft-tint text-warm-grey border border-stone',
+        outline: 'border border-stone-strong bg-white text-warm-grey',
         destructive: 'bg-red-50 text-red-800 border border-red-200',
       },
     },

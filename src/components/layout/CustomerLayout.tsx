@@ -75,17 +75,17 @@ export function CustomerLayout() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-parchment text-charcoal pb-16 lg:pb-0">
-      {/* LAYER A: Slim Forest Green Announcement Bar */}
-      <div className="bg-forest px-4 py-2 text-center text-[11px] font-medium tracking-wide text-ivory sm:text-xs">
+    <div className="flex min-h-screen flex-col bg-white text-charcoal pb-16 lg:pb-0">
+      {/* LAYER A: Slim Deep Wine Announcement Bar */}
+      <div className="bg-wine px-4 py-2 text-center text-[11px] font-medium tracking-wide text-white sm:text-xs">
         <span className="hidden md:inline">{DEMO_STORE_SETTINGS.announcementText}</span>
         <span className="md:hidden">
           Madhyavarti Book Sellers · Vaduj · Tel: {DEMO_STORE_SETTINGS.supportPhone}
         </span>
       </div>
 
-      {/* DESKTOP HEADER (3-Layer Heritage Modern Header) */}
-      <header className="sticky top-0 z-40 hidden border-b border-stone bg-ivory/95 backdrop-blur-xs lg:block">
+      {/* DESKTOP HEADER (Pure White Surface, Zero Green/Blue) */}
+      <header className="sticky top-0 z-40 hidden border-b border-stone bg-white/95 backdrop-blur-xs lg:block">
         {/* Layer B: Main Header */}
         <div className="editorial-container flex h-20 items-center justify-between gap-8">
           <Link to="/" className="shrink-0" aria-label="Madhyavarti Book Sellers Home">
@@ -99,7 +99,7 @@ export function CustomerLayout() {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search books by title, author, publisher, ISBN or stationery SKU..."
-                className="h-11 rounded-full border-stone-strong bg-parchment/45 pl-11 pr-24 text-sm focus-visible:bg-ivory"
+                className="h-11 rounded-full border-stone-strong bg-offwhite pl-11 pr-24 text-sm focus-visible:bg-white"
                 aria-label="Search books and stationery"
               />
               <Button
@@ -115,13 +115,13 @@ export function CustomerLayout() {
           <div className="flex items-center gap-6">
             <Link
               to="/account/wishlist"
-              className="relative inline-flex items-center gap-1.5 py-2 text-sm font-medium text-charcoal transition-colors hover:text-forest"
+              className="relative inline-flex items-center gap-1.5 py-2 text-sm font-medium text-charcoal transition-colors hover:text-wine"
               aria-label={`Wishlist (${wishlistCount} saved)`}
             >
               <Heart className="h-4 w-4" />
               <span>Wishlist</span>
               {wishlistCount > 0 ? (
-                <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-burgundy px-1 text-[10px] font-semibold text-ivory">
+                <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-wine px-1 text-[10px] font-semibold text-white">
                   {wishlistCount}
                 </span>
               ) : null}
@@ -129,7 +129,7 @@ export function CustomerLayout() {
 
             <Link
               to={user ? '/account' : '/login'}
-              className="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-charcoal transition-colors hover:text-forest"
+              className="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-charcoal transition-colors hover:text-wine"
             >
               <User className="h-4 w-4" />
               <span>{user ? user.displayName.split(' ')[0] : 'Account'}</span>
@@ -137,20 +137,20 @@ export function CustomerLayout() {
 
             <Link
               to="/cart"
-              className="inline-flex items-center gap-2 rounded-full bg-parchment-deep/70 px-3.5 py-1.5 text-sm font-semibold text-forest transition-colors hover:bg-parchment-deep"
+              className="inline-flex items-center gap-2 rounded-full border border-stone bg-offwhite px-3.5 py-1.5 text-sm font-semibold text-charcoal transition-colors hover:border-wine hover:text-wine"
               aria-label={`Shopping cart (${itemCount} items)`}
             >
-              <ShoppingBag className="h-4 w-4" />
+              <ShoppingBag className="h-4 w-4 text-wine" />
               <span>Cart</span>
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-forest px-1.5 text-[11px] font-semibold text-ivory">
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-wine px-1.5 text-[11px] font-semibold text-white">
                 {itemCount}
               </span>
             </Link>
           </div>
         </div>
 
-        {/* Layer C: Category Navigation + Competitive Mega-Menu Dropdown */}
-        <nav className="border-t border-stone bg-parchment/75" aria-label="Primary categories">
+        {/* Layer C: Category Navigation + Competitive Dropdown */}
+        <nav className="border-t border-stone bg-white" aria-label="Primary categories">
           <div className="editorial-container flex h-12 items-center justify-between gap-4 text-xs xl:text-[13px]">
             <div className="flex items-center gap-3.5 xl:gap-6">
               {DESKTOP_NAV_ITEMS.map((item) => (
@@ -160,8 +160,8 @@ export function CustomerLayout() {
                   className={({ isActive }) =>
                     `whitespace-nowrap py-3 font-medium transition-colors ${
                       isActive
-                        ? 'text-burgundy underline decoration-brass decoration-2 underline-offset-8'
-                        : 'text-charcoal hover:text-forest'
+                        ? 'text-wine underline decoration-marigold decoration-2 underline-offset-8'
+                        : 'text-charcoal hover:text-wine'
                     }`
                   }
                 >
@@ -179,14 +179,14 @@ export function CustomerLayout() {
                   type="button"
                   onClick={() => setCompMenuOpen((v) => !v)}
                   aria-expanded={compMenuOpen}
-                  className="inline-flex items-center gap-1 whitespace-nowrap py-3 font-medium text-charcoal transition-colors hover:text-forest cursor-pointer"
+                  className="inline-flex items-center gap-1 whitespace-nowrap py-3 font-medium text-charcoal transition-colors hover:text-wine cursor-pointer"
                 >
                   <span>Competitive Exams</span>
                   <ChevronDown className="h-3.5 w-3.5 text-warm-grey" />
                 </button>
 
                 {compMenuOpen ? (
-                  <div className="absolute left-0 top-full z-50 w-64 rounded-xl border border-stone bg-ivory p-3 shadow-lg">
+                  <div className="absolute left-0 top-full z-50 w-64 rounded-xl border border-stone bg-white p-3 shadow-lg">
                     <p className="mb-2 border-b border-stone pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-warm-grey">
                       Examination Collections
                     </p>
@@ -195,7 +195,7 @@ export function CustomerLayout() {
                         <Link
                           to="/category/competitive-exams"
                           onClick={() => setCompMenuOpen(false)}
-                          className="block rounded-lg px-2.5 py-1.5 text-sm font-semibold text-forest hover:bg-parchment"
+                          className="block rounded-lg px-2.5 py-1.5 text-sm font-semibold text-wine hover:bg-offwhite"
                         >
                           All Competitive Books
                         </Link>
@@ -205,7 +205,7 @@ export function CustomerLayout() {
                           <Link
                             to={sub.to}
                             onClick={() => setCompMenuOpen(false)}
-                            className="block rounded-lg px-2.5 py-1.5 text-sm text-charcoal hover:bg-parchment hover:text-forest"
+                            className="block rounded-lg px-2.5 py-1.5 text-sm text-charcoal hover:bg-offwhite hover:text-wine"
                           >
                             {sub.label}
                           </Link>
@@ -223,8 +223,8 @@ export function CustomerLayout() {
                   className={({ isActive }) =>
                     `whitespace-nowrap py-3 font-medium transition-colors ${
                       isActive
-                        ? 'text-burgundy underline decoration-brass decoration-2 underline-offset-8'
-                        : 'text-charcoal hover:text-forest'
+                        ? 'text-wine underline decoration-marigold decoration-2 underline-offset-8'
+                        : 'text-charcoal hover:text-wine'
                     }`
                   }
                 >
@@ -235,7 +235,7 @@ export function CustomerLayout() {
 
             <Link
               to="/admin/login"
-              className="text-xs font-medium text-warm-grey transition-colors hover:text-forest"
+              className="text-xs font-medium text-warm-grey transition-colors hover:text-wine"
             >
               Staff Login
             </Link>
@@ -243,14 +243,14 @@ export function CustomerLayout() {
         </nav>
       </header>
 
-      {/* MOBILE HEADER (Independently Art-Directed < lg) */}
-      <header className="sticky top-0 z-40 border-b border-stone bg-ivory lg:hidden">
+      {/* MOBILE HEADER (Pure White Mobile Shell < lg) */}
+      <header className="sticky top-0 z-40 border-b border-stone bg-white lg:hidden">
         <div className="flex h-14 items-center justify-between px-4">
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="-ml-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-charcoal hover:bg-parchment"
+              className="-ml-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-charcoal hover:bg-offwhite"
               aria-label="Open menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -263,31 +263,31 @@ export function CustomerLayout() {
 
           <Link
             to="/cart"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-forest px-3.5 text-xs font-medium text-ivory"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-wine px-3.5 text-xs font-medium text-white"
             aria-label={`Shopping cart with ${itemCount} items`}
           >
-            <ShoppingBag className="h-3.5 w-3.5 text-brass" />
+            <ShoppingBag className="h-3.5 w-3.5 text-marigold" />
             <span>Cart</span>
-            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-ivory px-1 text-[10px] font-semibold text-forest">
+            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] font-semibold text-wine">
               {itemCount}
             </span>
           </Link>
         </div>
 
         {/* Dedicated Mobile Search Row */}
-        <div className="border-t border-stone bg-parchment/70 px-4 py-2">
+        <div className="border-t border-stone bg-offwhite px-4 py-2">
           <form onSubmit={handleSearch} className="relative flex items-center">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-warm-grey" />
             <Input
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search title, author, ISBN, stationery..."
-              className="h-10 rounded-full border-stone-strong bg-ivory pl-10 pr-16 text-sm"
+              className="h-10 rounded-full border-stone-strong bg-white pl-10 pr-16 text-sm"
               aria-label="Search store"
             />
             <button
               type="submit"
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full bg-forest px-3.5 py-1.5 text-xs font-medium text-ivory"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full bg-wine px-3.5 py-1.5 text-xs font-medium text-white"
             >
               Find
             </button>
@@ -295,7 +295,7 @@ export function CustomerLayout() {
         </div>
 
         {/* Horizontal Scrollable Category Strip */}
-        <div className="flex items-center gap-2 overflow-x-auto border-t border-stone bg-ivory px-4 py-2 no-scrollbar">
+        <div className="flex items-center gap-2 overflow-x-auto border-t border-stone bg-white px-4 py-2 no-scrollbar">
           {MOBILE_CATEGORY_STRIP.map((cat) => (
             <NavLink
               key={cat.to}
@@ -303,8 +303,8 @@ export function CustomerLayout() {
               className={({ isActive }) =>
                 `shrink-0 rounded-full border px-3.5 py-1 text-xs font-medium transition-colors ${
                   isActive
-                    ? 'border-forest bg-forest text-ivory'
-                    : 'border-stone bg-parchment/60 text-charcoal hover:border-forest'
+                    ? 'border-wine bg-wine text-white'
+                    : 'border-stone bg-offwhite text-charcoal hover:border-wine'
                 }`
               }
             >
@@ -315,30 +315,30 @@ export function CustomerLayout() {
 
         {/* Mobile Drawer */}
         {mobileMenuOpen ? (
-          <div className="border-t border-stone bg-ivory px-4 py-4">
+          <div className="border-t border-stone bg-white px-4 py-4">
             <div className="grid grid-cols-2 gap-2 text-sm">
-              <Link to="/books" onClick={() => setMobileMenuOpen(false)} className="rounded-lg bg-parchment px-3 py-2.5 font-medium text-charcoal">
+              <Link to="/books" onClick={() => setMobileMenuOpen(false)} className="rounded-lg bg-offwhite px-3 py-2.5 font-medium text-charcoal">
                 All Books
               </Link>
-              <Link to="/category/competitive-exams" onClick={() => setMobileMenuOpen(false)} className="rounded-lg bg-parchment px-3 py-2.5 font-medium text-charcoal">
+              <Link to="/category/competitive-exams" onClick={() => setMobileMenuOpen(false)} className="rounded-lg bg-offwhite px-3 py-2.5 font-medium text-charcoal">
                 Competitive Exams
               </Link>
-              <Link to="/stationery" onClick={() => setMobileMenuOpen(false)} className="rounded-lg bg-parchment px-3 py-2.5 font-medium text-charcoal">
+              <Link to="/stationery" onClick={() => setMobileMenuOpen(false)} className="rounded-lg bg-offwhite px-3 py-2.5 font-medium text-charcoal">
                 Stationery
               </Link>
-              <Link to="/second-hand" onClick={() => setMobileMenuOpen(false)} className="rounded-lg bg-parchment px-3 py-2.5 font-medium text-charcoal">
+              <Link to="/second-hand" onClick={() => setMobileMenuOpen(false)} className="rounded-lg bg-offwhite px-3 py-2.5 font-medium text-charcoal">
                 Second-hand Books
               </Link>
-              <Link to="/wholesale" onClick={() => setMobileMenuOpen(false)} className="rounded-lg bg-parchment px-3 py-2.5 font-medium text-charcoal">
+              <Link to="/wholesale" onClick={() => setMobileMenuOpen(false)} className="rounded-lg bg-offwhite px-3 py-2.5 font-medium text-charcoal">
                 Wholesale
               </Link>
-              <Link to="/contact" onClick={() => setMobileMenuOpen(false)} className="rounded-lg bg-parchment px-3 py-2.5 font-medium text-charcoal">
+              <Link to="/contact" onClick={() => setMobileMenuOpen(false)} className="rounded-lg bg-offwhite px-3 py-2.5 font-medium text-charcoal">
                 Vaduj Store
               </Link>
-              <Link to="/account/orders" onClick={() => setMobileMenuOpen(false)} className="rounded-lg bg-parchment px-3 py-2.5 font-medium text-charcoal">
+              <Link to="/account/orders" onClick={() => setMobileMenuOpen(false)} className="rounded-lg bg-offwhite px-3 py-2.5 font-medium text-charcoal">
                 My Orders
               </Link>
-              <Link to="/admin/login" onClick={() => setMobileMenuOpen(false)} className="rounded-lg bg-parchment px-3 py-2.5 font-medium text-warm-grey">
+              <Link to="/admin/login" onClick={() => setMobileMenuOpen(false)} className="rounded-lg bg-offwhite px-3 py-2.5 font-medium text-warm-grey">
                 Staff Login
               </Link>
             </div>
@@ -347,95 +347,95 @@ export function CustomerLayout() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1">
+      <main className="flex-1 bg-white">
         <Outlet />
       </main>
 
-      {/* Polished Heritage Modern Footer */}
-      <footer className="border-t border-stone bg-forest text-ivory">
+      {/* Espresso Dark Footer with Marigold Highlights */}
+      <footer className="border-t border-stone bg-espresso text-white">
         <div className="editorial-container grid grid-cols-1 gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="inline-flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-brass/50 bg-ivory text-forest font-serif text-lg font-bold">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-marigold/50 bg-wine text-white font-serif text-lg font-bold">
                 M
               </span>
               <div>
-                <p className="font-serif text-xl font-semibold text-ivory">
+                <p className="font-serif text-xl font-semibold text-white">
                   Madhyavarti Book Sellers
                 </p>
-                <p className="text-[11px] uppercase tracking-[0.14em] text-brass">
+                <p className="text-[11px] uppercase tracking-[0.14em] text-marigold">
                   Vaduj, Satara · Maharashtra
                 </p>
               </div>
             </div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-ivory/80">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/80">
               An independent bookstore in Vaduj serving students, competitive examination
               aspirants, Marathi readers, and institutions across India.
             </p>
-            <div className="mt-5 space-y-2 text-xs text-ivory/85">
+            <div className="mt-5 space-y-2 text-xs text-white/85">
               <p className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brass" />
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-marigold" />
                 <span>{DEMO_STORE_SETTINGS.storeAddress}</span>
               </p>
               <p className="flex items-center gap-2">
-                <Phone className="h-3.5 w-3.5 shrink-0 text-brass" />
-                <a href="tel:7397860548" className="hover:text-brass">
+                <Phone className="h-3.5 w-3.5 shrink-0 text-marigold" />
+                <a href="tel:7397860548" className="hover:text-marigold">
                   {DEMO_STORE_SETTINGS.supportPhone}
                 </a>
               </p>
               <p className="flex items-center gap-2">
-                <AtSign className="h-3.5 w-3.5 shrink-0 text-brass" />
+                <AtSign className="h-3.5 w-3.5 shrink-0 text-marigold" />
                 <span>{DEMO_STORE_SETTINGS.instagramHandle}</span>
               </p>
             </div>
           </div>
 
           <div className="lg:col-span-3">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-brass">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-marigold">
               Catalogue
             </h4>
-            <ul className="mt-4 space-y-2.5 text-sm text-ivory/85">
-              <li><Link to="/books" className="hover:text-ivory">All Books</Link></li>
-              <li><Link to="/category/school-books" className="hover:text-ivory">School &amp; College Books</Link></li>
-              <li><Link to="/category/competitive-exams" className="hover:text-ivory">Competitive Exams (UPSC / MPSC)</Link></li>
-              <li><Link to="/stationery" className="hover:text-ivory">Stationery Collection</Link></li>
-              <li><Link to="/second-hand" className="hover:text-ivory">Second-hand Books</Link></li>
-              <li><Link to="/category/marathi-books" className="hover:text-ivory">Marathi Books</Link></li>
+            <ul className="mt-4 space-y-2.5 text-sm text-white/80">
+              <li><Link to="/books" className="hover:text-white">All Books</Link></li>
+              <li><Link to="/category/school-books" className="hover:text-white">School &amp; College Books</Link></li>
+              <li><Link to="/category/competitive-exams" className="hover:text-white">Competitive Exams (UPSC / MPSC)</Link></li>
+              <li><Link to="/stationery" className="hover:text-white">Stationery Collection</Link></li>
+              <li><Link to="/second-hand" className="hover:text-white">Second-hand Books</Link></li>
+              <li><Link to="/category/marathi-books" className="hover:text-white">Marathi Books</Link></li>
             </ul>
           </div>
 
           <div className="lg:col-span-3">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-brass">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-marigold">
               Customer &amp; Store
             </h4>
-            <ul className="mt-4 space-y-2.5 text-sm text-ivory/85">
-              <li><Link to="/account" className="hover:text-ivory">Customer Account</Link></li>
-              <li><Link to="/account/orders" className="hover:text-ivory">Order History</Link></li>
-              <li><Link to="/account/wishlist" className="hover:text-ivory">Saved Wishlist</Link></li>
-              <li><Link to="/wholesale" className="hover:text-ivory">Wholesale Enquiries</Link></li>
-              <li><Link to="/about" className="hover:text-ivory">About Our Bookstore</Link></li>
-              <li><Link to="/contact" className="hover:text-ivory">Store Location &amp; Contact</Link></li>
+            <ul className="mt-4 space-y-2.5 text-sm text-white/80">
+              <li><Link to="/account" className="hover:text-white">Customer Account</Link></li>
+              <li><Link to="/account/orders" className="hover:text-white">Order History</Link></li>
+              <li><Link to="/account/wishlist" className="hover:text-white">Saved Wishlist</Link></li>
+              <li><Link to="/wholesale" className="hover:text-white">Wholesale Enquiries</Link></li>
+              <li><Link to="/about" className="hover:text-white">About Our Bookstore</Link></li>
+              <li><Link to="/contact" className="hover:text-white">Store Location &amp; Contact</Link></li>
             </ul>
           </div>
 
           <div className="lg:col-span-2">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-brass">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-marigold">
               Legal
             </h4>
-            <ul className="mt-4 space-y-2.5 text-sm text-ivory/85">
-              <li><Link to="/privacy-policy" className="hover:text-ivory">Privacy Policy</Link></li>
-              <li><Link to="/terms" className="hover:text-ivory">Terms &amp; Conditions</Link></li>
-              <li><Link to="/cookie-policy" className="hover:text-ivory">Cookie Policy</Link></li>
-              <li><Link to="/contact" className="hover:text-ivory">Contact Us</Link></li>
-              <li><Link to="/faq" className="hover:text-ivory">FAQs</Link></li>
-              <li><Link to="/shipping-policy" className="hover:text-ivory">Shipping Policy</Link></li>
-              <li><Link to="/return-policy" className="hover:text-ivory">Return &amp; Refund Policy</Link></li>
+            <ul className="mt-4 space-y-2.5 text-sm text-white/80">
+              <li><Link to="/privacy-policy" className="hover:text-white">Privacy Policy</Link></li>
+              <li><Link to="/terms" className="hover:text-white">Terms &amp; Conditions</Link></li>
+              <li><Link to="/cookie-policy" className="hover:text-white">Cookie Policy</Link></li>
+              <li><Link to="/contact" className="hover:text-white">Contact Us</Link></li>
+              <li><Link to="/faq" className="hover:text-white">FAQs</Link></li>
+              <li><Link to="/shipping-policy" className="hover:text-white">Shipping Policy</Link></li>
+              <li><Link to="/return-policy" className="hover:text-white">Return &amp; Refund Policy</Link></li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-ivory/15 py-5">
-          <div className="editorial-container flex flex-col items-center justify-between gap-2 text-xs text-ivory/70 sm:flex-row">
+        <div className="border-t border-white/15 py-5">
+          <div className="editorial-container flex flex-col items-center justify-between gap-2 text-xs text-white/65 sm:flex-row">
             <span>© {CURRENT_YEAR} Madhyavarti Book Sellers, Vaduj. All rights reserved.</span>
             <span>Instagram: {DEMO_STORE_SETTINGS.instagramHandle}</span>
           </div>
@@ -445,14 +445,14 @@ export function CustomerLayout() {
       {/* MOBILE FIXED BOTTOM NAVIGATION */}
       <nav
         aria-label="Mobile bottom navigation"
-        className="fixed inset-x-0 bottom-0 z-40 grid h-16 grid-cols-4 border-t border-stone bg-ivory/95 backdrop-blur-xs lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid h-16 grid-cols-4 border-t border-stone bg-white/95 backdrop-blur-xs lg:hidden"
       >
         <NavLink
           to="/"
           end
           className={({ isActive }) =>
             `flex flex-col items-center justify-center gap-1 text-[11px] font-medium ${
-              isActive ? 'text-forest' : 'text-warm-grey'
+              isActive ? 'text-wine' : 'text-warm-grey'
             }`
           }
         >
@@ -464,7 +464,7 @@ export function CustomerLayout() {
           to="/categories"
           className={({ isActive }) =>
             `flex flex-col items-center justify-center gap-1 text-[11px] font-medium ${
-              isActive ? 'text-forest' : 'text-warm-grey'
+              isActive ? 'text-wine' : 'text-warm-grey'
             }`
           }
         >
@@ -476,14 +476,14 @@ export function CustomerLayout() {
           to="/account/wishlist"
           className={({ isActive }) =>
             `relative flex flex-col items-center justify-center gap-1 text-[11px] font-medium ${
-              isActive ? 'text-forest' : 'text-warm-grey'
+              isActive ? 'text-wine' : 'text-warm-grey'
             }`
           }
         >
           <span className="relative">
             <Heart className="h-5 w-5" />
             {wishlistCount > 0 ? (
-              <span className="absolute -right-2 -top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-burgundy px-1 text-[9px] font-semibold text-ivory">
+              <span className="absolute -right-2 -top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-wine px-1 text-[9px] font-semibold text-white">
                 {wishlistCount}
               </span>
             ) : null}
@@ -495,7 +495,7 @@ export function CustomerLayout() {
           to={user ? '/account' : '/login'}
           className={({ isActive }) =>
             `flex flex-col items-center justify-center gap-1 text-[11px] font-medium ${
-              isActive ? 'text-forest' : 'text-warm-grey'
+              isActive ? 'text-wine' : 'text-warm-grey'
             }`
           }
         >

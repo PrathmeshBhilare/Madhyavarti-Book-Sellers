@@ -85,21 +85,21 @@ export function WholesalePage() {
         description="Wholesale books and stationery enquiries for schools, colleges, coaching institutes, and libraries with Madhyavarti Book Sellers, Vaduj."
       />
 
-      <section className="border-b border-stone bg-ivory py-10 lg:py-14">
+      <section className="border-b border-stone bg-white py-10 lg:py-14">
         <div className="editorial-container">
           <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 text-xs text-warm-grey">
-            <Link to="/" className="hover:text-forest">
+            <Link to="/" className="hover:text-wine">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
             <span className="font-medium text-charcoal">Wholesale</span>
           </nav>
 
-          <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-burgundy">
-            <Building2 className="h-3.5 w-3.5 text-forest" />
+          <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-wine">
+            <Building2 className="h-3.5 w-3.5 text-wine" />
             Institutional &amp; Bulk Supply
           </p>
-          <h1 className="mt-2 font-serif text-4xl font-medium text-forest sm:text-5xl">
+          <h1 className="mt-2 font-serif text-4xl font-semibold text-charcoal sm:text-5xl">
             Wholesale Books &amp; Stationery
           </h1>
           <p className="mt-3 max-w-2xl text-base text-warm-grey">
@@ -109,17 +109,17 @@ export function WholesalePage() {
         </div>
       </section>
 
-      <section className="editorial-container py-10 lg:py-14">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <section className="bg-white py-10 lg:py-14">
+        <div className="editorial-container grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-5">
-            <div className="rounded-2xl border border-stone bg-ivory p-6">
+            <div className="rounded-2xl border border-stone bg-offwhite p-6">
               <h2 className="font-serif text-2xl font-medium text-charcoal">Direct Store Desk</h2>
               <p className="mt-2 text-sm text-warm-grey">
                 For urgent academic-term orders or booklists, call our Vaduj store directly.
               </p>
               <a
                 href="tel:7397860548"
-                className="mt-4 inline-flex items-center gap-2 font-semibold text-forest hover:underline"
+                className="mt-4 inline-flex items-center gap-2 font-semibold text-wine hover:underline"
               >
                 <Phone className="h-4 w-4" />
                 {DEMO_STORE_SETTINGS.supportPhone}
@@ -129,7 +129,7 @@ export function WholesalePage() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-stone bg-ivory p-6 sm:p-8">
+            <div className="rounded-2xl border border-stone bg-white p-6 sm:p-8">
               <h2 className="font-serif text-2xl font-medium text-charcoal">
                 Wholesale Enquiry Form
               </h2>
@@ -138,8 +138,8 @@ export function WholesalePage() {
               </p>
 
               {submitted ? (
-                <div className="mt-6 rounded-xl border border-forest/30 bg-forest-soft p-5 text-sm">
-                  <p className="flex items-center gap-2 font-semibold text-forest">
+                <div className="mt-6 rounded-xl border border-wine/30 bg-wine-soft p-5 text-sm">
+                  <p className="flex items-center gap-2 font-semibold text-wine">
                     <CheckCircle2 className="h-4 w-4" />
                     Wholesale Enquiry Recorded (Reference: {submitted.id})
                   </p>
@@ -229,13 +229,13 @@ export function WholesalePage() {
                     ) : null}
                   </div>
 
-                  <div className="space-y-2.5 rounded-xl border border-stone bg-parchment/55 p-4">
+                  <div className="space-y-2.5 rounded-xl border border-stone bg-offwhite p-4">
                     <p className="flex items-start gap-2 text-xs leading-relaxed text-warm-grey">
-                      <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-forest" />
+                      <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-wine" />
                       <span>
                         <strong>Privacy Notice:</strong> Your contact details are used solely to
                         prepare and follow up on your wholesale quote. Read our{' '}
-                        <Link to="/privacy-policy" className="font-medium text-forest underline">
+                        <Link to="/privacy-policy" className="font-medium text-wine underline">
                           Privacy Policy
                         </Link>
                         .
@@ -245,7 +245,7 @@ export function WholesalePage() {
                     <label className="flex items-start gap-2.5 text-xs leading-relaxed text-charcoal cursor-pointer">
                       <input
                         type="checkbox"
-                        className="mt-0.5 h-4 w-4 accent-forest"
+                        className="mt-0.5 h-4 w-4 accent-wine"
                         {...form.register('consentGiven')}
                       />
                       <span>

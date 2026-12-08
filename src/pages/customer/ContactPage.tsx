@@ -97,21 +97,20 @@ export function ContactPage() {
         description="Contact Madhyavarti Book Sellers in Vaduj, Satara. Submit a book availability enquiry, contact the store, or submit a DPDP privacy request."
       />
 
-      {/* Header */}
-      <section className="border-b border-stone bg-ivory py-10 lg:py-14">
+      <section className="border-b border-stone bg-white py-10 lg:py-14">
         <div className="editorial-container">
           <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 text-xs text-warm-grey">
-            <Link to="/" className="hover:text-forest">
+            <Link to="/" className="hover:text-wine">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
             <span className="font-medium text-charcoal">Contact Us</span>
           </nav>
 
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-burgundy">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-wine">
             Vaduj, Satara · Maharashtra
           </p>
-          <h1 className="mt-2 font-serif text-4xl font-medium text-forest sm:text-5xl">
+          <h1 className="mt-2 font-serif text-4xl font-semibold text-charcoal sm:text-5xl">
             Store Location &amp; Contact
           </h1>
           <p className="mt-3 max-w-2xl text-base text-warm-grey">
@@ -121,22 +120,20 @@ export function ContactPage() {
         </div>
       </section>
 
-      {/* Main Content */}
-      <section className="editorial-container py-10 lg:py-14">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          {/* Verified Store Details */}
+      <section className="bg-white py-10 lg:py-14">
+        <div className="editorial-container grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-5">
-            <div className="rounded-2xl border border-stone bg-ivory p-6 sm:p-8">
+            <div className="rounded-2xl border border-stone bg-offwhite p-6 sm:p-8">
               <h2 className="font-serif text-2xl font-medium text-charcoal">
                 Madhyavarti Book Sellers
               </h2>
-              <p className="mt-1 text-xs uppercase tracking-[0.14em] text-brass-ink">
+              <p className="mt-1 text-xs uppercase tracking-[0.14em] text-marigold-ink">
                 Physical Bookstore · Vaduj
               </p>
 
               <dl className="mt-6 space-y-4 text-sm">
                 <div className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-forest" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-wine" />
                   <div>
                     <dt className="text-xs font-semibold uppercase tracking-wider text-muted-grey">
                       Address
@@ -146,13 +143,13 @@ export function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-forest" />
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-wine" />
                   <div>
                     <dt className="text-xs font-semibold uppercase tracking-wider text-muted-grey">
                       Phone
                     </dt>
                     <dd className="mt-0.5">
-                      <a href="tel:7397860548" className="font-semibold text-forest hover:underline">
+                      <a href="tel:7397860548" className="font-semibold text-wine hover:underline">
                         {DEMO_STORE_SETTINGS.supportPhone}
                       </a>
                     </dd>
@@ -160,7 +157,7 @@ export function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <AtSign className="mt-0.5 h-4 w-4 shrink-0 text-forest" />
+                  <AtSign className="mt-0.5 h-4 w-4 shrink-0 text-wine" />
                   <div>
                     <dt className="text-xs font-semibold uppercase tracking-wider text-muted-grey">
                       Instagram
@@ -190,7 +187,6 @@ export function ContactPage() {
             </div>
           </div>
 
-          {/* Forms Column */}
           <div className="lg:col-span-7">
             <div className="mb-5 flex flex-wrap gap-2">
               <button
@@ -199,8 +195,8 @@ export function ContactPage() {
                 className={cn(
                   'rounded-full border px-4 py-2 text-xs font-medium transition-colors cursor-pointer',
                   activeTab === 'enquiry'
-                    ? 'border-forest bg-forest text-ivory'
-                    : 'border-stone bg-ivory text-charcoal hover:border-forest',
+                    ? 'border-wine bg-wine text-white'
+                    : 'border-stone bg-offwhite text-charcoal hover:border-wine',
                 )}
               >
                 General &amp; Book Enquiry
@@ -211,8 +207,8 @@ export function ContactPage() {
                 className={cn(
                   'rounded-full border px-4 py-2 text-xs font-medium transition-colors cursor-pointer',
                   activeTab === 'privacy'
-                    ? 'border-forest bg-forest text-ivory'
-                    : 'border-stone bg-ivory text-charcoal hover:border-forest',
+                    ? 'border-wine bg-wine text-white'
+                    : 'border-stone bg-offwhite text-charcoal hover:border-wine',
                 )}
               >
                 Privacy Rights &amp; Erasure Request
@@ -222,7 +218,7 @@ export function ContactPage() {
             {activeTab === 'privacy' ? (
               <DataRightsForm />
             ) : (
-              <div className="rounded-2xl border border-stone bg-ivory p-6 sm:p-8">
+              <div className="rounded-2xl border border-stone bg-white p-6 sm:p-8">
                 <h2 className="font-serif text-2xl font-medium text-charcoal">
                   Send an Enquiry
                 </h2>
@@ -231,8 +227,8 @@ export function ContactPage() {
                 </p>
 
                 {submitted ? (
-                  <div className="mt-6 rounded-xl border border-forest/30 bg-forest-soft p-5 text-sm">
-                    <p className="flex items-center gap-2 font-semibold text-forest">
+                  <div className="mt-6 rounded-xl border border-wine/30 bg-wine-soft p-5 text-sm">
+                    <p className="flex items-center gap-2 font-semibold text-wine">
                       <CheckCircle2 className="h-4 w-4" />
                       Enquiry Recorded (Reference: {submitted.id})
                     </p>
@@ -270,7 +266,7 @@ export function ContactPage() {
                         <Label htmlFor="contact-type">Enquiry Type</Label>
                         <select
                           id="contact-type"
-                          className="flex h-10 w-full rounded-lg border border-stone-strong bg-ivory px-3 py-2 text-sm text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/25"
+                          className="flex h-10 w-full rounded-lg border border-stone-strong bg-white px-3 py-2 text-sm text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine/25"
                           {...form.register('enquiryType')}
                         >
                           <option value="contact">General Store Enquiry</option>
@@ -339,15 +335,14 @@ export function ContactPage() {
                       ) : null}
                     </div>
 
-                    {/* DPDP Privacy Notice & Explicit Consent */}
-                    <div className="space-y-2.5 rounded-xl border border-stone bg-parchment/55 p-4">
+                    <div className="space-y-2.5 rounded-xl border border-stone bg-offwhite p-4">
                       <p className="flex items-start gap-2 text-xs leading-relaxed text-warm-grey">
-                        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-forest" />
+                        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-wine" />
                         <span>
                           <strong>Privacy Notice:</strong> Your name and contact details are
                           collected solely to answer your enquiry. We do not use these details for
                           unrelated marketing. Read our{' '}
-                          <Link to="/privacy-policy" className="font-medium text-forest underline">
+                          <Link to="/privacy-policy" className="font-medium text-wine underline">
                             Privacy Policy
                           </Link>
                           .
@@ -357,7 +352,7 @@ export function ContactPage() {
                       <label className="flex items-start gap-2.5 text-xs leading-relaxed text-charcoal cursor-pointer">
                         <input
                           type="checkbox"
-                          className="mt-0.5 h-4 w-4 accent-forest"
+                          className="mt-0.5 h-4 w-4 accent-wine"
                           {...form.register('consentGiven')}
                         />
                         <span>

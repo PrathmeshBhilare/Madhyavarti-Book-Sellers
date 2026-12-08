@@ -25,7 +25,7 @@ export function CookiePolicyPage() {
       sections={SECTIONS}
     >
       <section id="essential" className="space-y-3 scroll-mt-32">
-        <h2 className="font-serif text-2xl font-medium text-forest">
+        <h2 className="font-serif text-2xl font-medium text-wine">
           1. Essential Cookies &amp; Local Storage
         </h2>
         <p className="text-sm leading-relaxed text-charcoal">
@@ -35,7 +35,7 @@ export function CookiePolicyPage() {
         </p>
         <div className="overflow-x-auto rounded-xl border border-stone">
           <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="border-b border-stone bg-parchment/70 text-charcoal">
+            <thead className="border-b border-stone bg-offwhite text-charcoal">
               <tr>
                 <th className="px-4 py-2.5 font-semibold">Storage Key</th>
                 <th className="px-4 py-2.5 font-semibold">Purpose</th>
@@ -75,7 +75,7 @@ export function CookiePolicyPage() {
       </section>
 
       <section id="analytics" className="space-y-3 border-t border-stone pt-7 scroll-mt-32">
-        <h2 className="font-serif text-2xl font-medium text-forest">
+        <h2 className="font-serif text-2xl font-medium text-wine">
           2. Analytics &amp; Performance Cookies
         </h2>
         <p className="text-sm leading-relaxed text-warm-grey">
@@ -86,7 +86,7 @@ export function CookiePolicyPage() {
       </section>
 
       <section id="third-party" className="space-y-3 border-t border-stone pt-7 scroll-mt-32">
-        <h2 className="font-serif text-2xl font-medium text-forest">
+        <h2 className="font-serif text-2xl font-medium text-wine">
           3. Third-Party Tracking Technologies
         </h2>
         <p className="text-sm leading-relaxed text-warm-grey">
@@ -99,11 +99,11 @@ export function CookiePolicyPage() {
       </section>
 
       <section id="preferences" className="space-y-4 border-t border-stone pt-7 scroll-mt-32">
-        <h2 className="font-serif text-2xl font-medium text-forest">
+        <h2 className="font-serif text-2xl font-medium text-wine">
           4. Cookie Preferences &amp; Browser Controls
         </h2>
 
-        <div className="space-y-4 rounded-xl border border-stone bg-parchment/55 p-5">
+        <div className="space-y-4 rounded-xl border border-stone bg-offwhite p-5">
           <div className="flex items-start justify-between gap-4 border-b border-stone pb-4">
             <div>
               <p className="text-sm font-semibold text-charcoal">
@@ -113,7 +113,7 @@ export function CookiePolicyPage() {
                 Required for shopping cart, wishlist, and saving your privacy preferences.
               </p>
             </div>
-            <span className="rounded-full bg-forest-soft px-3 py-1 text-xs font-medium text-forest">
+            <span className="rounded-full bg-wine-soft px-3 py-1 text-xs font-medium text-wine">
               Required
             </span>
           </div>
@@ -131,7 +131,7 @@ export function CookiePolicyPage() {
               type="checkbox"
               checked={preferences.optionalAnalytics}
               onChange={(e) => updatePreferences({ optionalAnalytics: e.target.checked })}
-              className="mt-1 h-4 w-4 accent-forest"
+              className="mt-1 h-4 w-4 accent-wine"
             />
           </label>
 
@@ -148,7 +148,7 @@ export function CookiePolicyPage() {
               type="checkbox"
               checked={preferences.marketingConsent}
               onChange={(e) => updatePreferences({ marketingConsent: e.target.checked })}
-              className="mt-1 h-4 w-4 accent-forest"
+              className="mt-1 h-4 w-4 accent-wine"
             />
           </label>
 
@@ -165,7 +165,7 @@ export function CookiePolicyPage() {
               type="button"
               size="sm"
               variant="outline"
-              className="border-burgundy/40 text-burgundy hover:bg-burgundy-soft"
+              className="border-wine/40 text-wine hover:bg-wine-soft"
               onClick={clearLocalBrowsingData}
             >
               <Trash2 className="h-3.5 w-3.5" />
@@ -175,7 +175,7 @@ export function CookiePolicyPage() {
           <p className="text-[11px] text-muted-grey">
             Preference record last updated: {new Date(preferences.updatedAt).toLocaleString('en-IN')}.
             For full data rights, visit our{' '}
-            <Link to="/privacy-policy" className="text-forest underline">
+            <Link to="/privacy-policy" className="text-wine underline">
               Privacy Policy
             </Link>
             .

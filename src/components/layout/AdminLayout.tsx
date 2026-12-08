@@ -60,11 +60,10 @@ export function AdminLayout() {
   }
 
   return (
-    <div className="flex min-h-screen bg-parchment text-charcoal">
-      {/* Desktop Fixed Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-stone bg-ivory lg:flex">
+    <div className="flex min-h-screen bg-offwhite text-charcoal">
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-stone bg-white lg:flex">
         <div className="flex h-16 items-center gap-2.5 border-b border-stone px-5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xs bg-forest text-ivory">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-wine text-white">
             <BookOpen className="h-4 w-4" />
           </span>
           <div>
@@ -83,10 +82,10 @@ export function AdminLayout() {
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `flex items-center gap-2.5 rounded-xs px-3 py-2 text-sm font-medium transition-colors ${
+                  `flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-forest-soft text-forest'
-                      : 'text-warm-grey hover:bg-parchment hover:text-charcoal'
+                      ? 'bg-wine-soft text-wine'
+                      : 'text-warm-grey hover:bg-offwhite hover:text-charcoal'
                   }`
                 }
               >
@@ -100,28 +99,27 @@ export function AdminLayout() {
         <div className="border-t border-stone p-3">
           <Link
             to="/"
-            className="block rounded-xs px-3 py-2 text-xs font-medium text-warm-grey hover:bg-parchment hover:text-charcoal"
+            className="block rounded-lg px-3 py-2 text-xs font-medium text-warm-grey hover:bg-offwhite hover:text-charcoal"
           >
             View Customer Storefront →
           </Link>
         </div>
       </aside>
 
-      {/* Mobile Sidebar Overlay */}
       {sidebarOpen ? (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-charcoal/40"
+            className="fixed inset-0 bg-espresso/40"
             onClick={() => setSidebarOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative z-10 flex w-64 flex-col bg-ivory shadow-xl">
+          <aside className="relative z-10 flex w-64 flex-col bg-white shadow-xl">
             <div className="flex h-16 items-center justify-between border-b border-stone px-4">
               <span className="text-sm font-semibold text-charcoal">Madhyavarti Admin</span>
               <button
                 type="button"
                 onClick={() => setSidebarOpen(false)}
-                className="rounded-xs p-1 text-warm-grey hover:bg-parchment"
+                className="rounded-lg p-1 text-warm-grey hover:bg-offwhite"
                 aria-label="Close sidebar"
               >
                 <X className="h-5 w-5" />
@@ -136,10 +134,10 @@ export function AdminLayout() {
                     to={item.to}
                     onClick={() => setSidebarOpen(false)}
                     className={({ isActive }) =>
-                      `flex items-center gap-2.5 rounded-xs px-3 py-2 text-sm font-medium ${
+                      `flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium ${
                         isActive
-                          ? 'bg-forest-soft text-forest'
-                          : 'text-warm-grey hover:bg-parchment hover:text-charcoal'
+                          ? 'bg-wine-soft text-wine'
+                          : 'text-warm-grey hover:bg-offwhite hover:text-charcoal'
                       }`
                     }
                   >
@@ -153,14 +151,13 @@ export function AdminLayout() {
         </div>
       ) : null}
 
-      {/* Main Column */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-stone bg-ivory px-4 sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-stone bg-white px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="rounded-xs p-1.5 text-warm-grey hover:bg-parchment lg:hidden"
+              className="rounded-lg p-1.5 text-warm-grey hover:bg-offwhite lg:hidden"
               aria-label="Open admin menu"
             >
               <Menu className="h-5 w-5" />
@@ -171,7 +168,7 @@ export function AdminLayout() {
                 value={quickSearch}
                 onChange={(e) => setQuickSearch(e.target.value)}
                 placeholder="Quick search SKU, ISBN, order..."
-                className="h-9 bg-parchment/70 pl-9 text-sm"
+                className="h-9 bg-offwhite pl-9 text-sm"
               />
             </div>
           </div>
@@ -179,7 +176,7 @@ export function AdminLayout() {
           <div className="flex items-center gap-3">
             <button
               type="button"
-              className="relative rounded-xs p-2 text-warm-grey hover:bg-parchment hover:text-charcoal"
+              className="relative rounded-lg p-2 text-warm-grey hover:bg-offwhite hover:text-charcoal"
               aria-label="Notifications"
             >
               <Bell className="h-4 w-4" />
@@ -194,7 +191,7 @@ export function AdminLayout() {
               <button
                 type="button"
                 onClick={() => void handleLogout()}
-                className="rounded-xs p-2 text-warm-grey hover:bg-parchment hover:text-burgundy"
+                className="rounded-lg p-2 text-warm-grey hover:bg-offwhite hover:text-wine"
                 aria-label="Sign out"
                 title="Sign out"
               >

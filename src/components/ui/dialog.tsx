@@ -14,17 +14,17 @@ export function DialogContent({
 }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-charcoal/40 backdrop-blur-[1px]" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-espresso/40 backdrop-blur-[1px]" />
       <DialogPrimitive.Content
         className={cn(
-          'fixed left-1/2 top-1/2 z-50 w-[95vw] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-xl border border-stone bg-ivory p-6 shadow-xl focus:outline-none',
+          'fixed left-1/2 top-1/2 z-50 w-[95vw] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-xl border border-stone bg-white p-6 shadow-xl focus:outline-none',
           className,
         )}
         {...props}
       >
         {children}
         <DialogPrimitive.Close
-          className="absolute right-4 top-4 rounded-xs p-1 text-warm-grey hover:bg-parchment-deep hover:text-charcoal"
+          className="absolute right-4 top-4 rounded-full p-1 text-warm-grey hover:bg-soft-tint hover:text-charcoal"
           aria-label="Close"
         >
           <X className="h-4 w-4" />

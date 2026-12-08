@@ -13,8 +13,7 @@ interface StationeryCardProps {
 }
 
 /**
- * Stationery-specific product card highlighting Brand, Size, Pack Quantity, and Color
- * with refined rounded-xl framing and rounded-full action pill.
+ * Pure White Stationery Card highlighting Brand, Size, Pack Quantity, and Color.
  */
 export function StationeryCard({ item, className }: StationeryCardProps) {
   const { addItem } = useCart()
@@ -32,12 +31,12 @@ export function StationeryCard({ item, className }: StationeryCardProps) {
   return (
     <article
       className={cn(
-        'group flex flex-col justify-between rounded-xl border border-stone/80 bg-ivory p-4 transition-all duration-300 hover:border-stone-strong hover:bg-white hover:shadow-[0_14px_34px_-18px_rgba(38,60,50,0.18)]',
+        'group flex flex-col justify-between rounded-xl border border-stone bg-white p-4 transition-all duration-300 hover:border-stone-strong hover:shadow-[0_14px_34px_-18px_rgba(120,29,43,0.16)]',
         className,
       )}
     >
       <div>
-        <div className="relative mb-4 overflow-hidden rounded-lg bg-parchment">
+        <div className="relative mb-4 overflow-hidden rounded-lg bg-offwhite">
           <Link to={`/books/${item.slug}`} className="block aspect-[4/3] w-full overflow-hidden">
             <img
               src={item.coverUrl || '/images/cat-stationery.jpg'}
@@ -57,8 +56,8 @@ export function StationeryCard({ item, className }: StationeryCardProps) {
             className={cn(
               'absolute right-2.5 top-2.5 flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-200 cursor-pointer',
               wishlisted
-                ? 'border-burgundy bg-burgundy text-ivory'
-                : 'border-stone bg-ivory/95 text-charcoal hover:border-forest hover:text-forest',
+                ? 'border-wine bg-wine text-white'
+                : 'border-stone bg-white/95 text-charcoal hover:border-wine hover:text-wine',
             )}
           >
             <Heart className={cn('h-4 w-4', wishlisted && 'fill-current')} />
@@ -67,12 +66,12 @@ export function StationeryCard({ item, className }: StationeryCardProps) {
 
         <div className="space-y-1.5">
           {attrs?.brand ? (
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-forest">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-wine">
               {attrs.brand}
             </p>
           ) : null}
           <h3 className="font-sans text-base font-semibold leading-snug text-charcoal">
-            <Link to={`/books/${item.slug}`} className="transition-colors hover:text-forest">
+            <Link to={`/books/${item.slug}`} className="transition-colors hover:text-wine">
               {item.title}
             </Link>
           </h3>
@@ -97,7 +96,7 @@ export function StationeryCard({ item, className }: StationeryCardProps) {
               </span>
             ) : null}
           </div>
-          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-forest">
+          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-marigold-ink">
             <PackageCheck className="h-3.5 w-3.5" />
             {inStock ? 'In Stock' : 'Out of Stock'}
           </span>
@@ -107,7 +106,7 @@ export function StationeryCard({ item, className }: StationeryCardProps) {
           type="button"
           disabled={!inStock}
           onClick={handleAdd}
-          className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-full border border-forest bg-transparent text-xs font-medium text-forest transition-all duration-200 hover:bg-forest hover:text-ivory cursor-pointer active:scale-[0.98] disabled:opacity-50"
+          className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-full border border-wine bg-transparent text-xs font-medium text-wine transition-all duration-200 hover:bg-wine hover:text-white cursor-pointer active:scale-[0.98] disabled:opacity-50"
         >
           <ShoppingBag className="h-3.5 w-3.5" />
           <span>{inStock ? 'Add Stationery' : 'Unavailable'}</span>

@@ -51,10 +51,6 @@ const ACTION_LABELS: Record<DataRightsFormValues['requestAction'], string> = {
   grievance: 'Privacy Grievance Redressal',
 }
 
-/**
- * DPDP Act 2023 Data Principal Rights & Grievance Request form.
- * Practices data minimisation and captures explicit informed consent.
- */
 export function DataRightsForm() {
   const [submittedRef, setSubmittedRef] = useState<{
     id: string
@@ -94,9 +90,9 @@ export function DataRightsForm() {
   }
 
   return (
-    <div className="rounded-xl border border-stone bg-parchment/55 p-5 sm:p-6">
+    <div className="rounded-xl border border-stone bg-offwhite p-5 sm:p-6">
       <div className="mb-4 flex items-start gap-2.5">
-        <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-forest" />
+        <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-wine" />
         <div>
           <h3 className="font-serif text-xl font-medium text-charcoal">
             Submit a Privacy Rights or Grievance Request
@@ -111,8 +107,8 @@ export function DataRightsForm() {
       </div>
 
       {submittedRef ? (
-        <div className="rounded-xl border border-forest/30 bg-forest-soft p-4 text-sm text-charcoal">
-          <p className="flex items-center gap-2 font-semibold text-forest">
+        <div className="rounded-xl border border-wine/30 bg-wine-soft p-4 text-sm text-charcoal">
+          <p className="flex items-center gap-2 font-semibold text-wine">
             <CheckCircle2 className="h-4 w-4" />
             Request Recorded (Reference: {submittedRef.id})
           </p>
@@ -146,7 +142,7 @@ export function DataRightsForm() {
               <Label htmlFor="dpdp-action">Request Type *</Label>
               <select
                 id="dpdp-action"
-                className="flex h-10 w-full rounded-lg border border-stone-strong bg-ivory px-3 py-2 text-sm text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/25"
+                className="flex h-10 w-full rounded-lg border border-stone-strong bg-white px-3 py-2 text-sm text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine/25"
                 {...form.register('requestAction')}
               >
                 {Object.entries(ACTION_LABELS).map(([val, label]) => (
@@ -198,17 +194,17 @@ export function DataRightsForm() {
             ) : null}
           </div>
 
-          <div className="space-y-1.5 rounded-lg border border-stone bg-ivory p-3.5">
+          <div className="space-y-1.5 rounded-lg border border-stone bg-white p-3.5">
             <label className="flex items-start gap-2.5 text-xs leading-relaxed text-charcoal cursor-pointer">
               <input
                 type="checkbox"
-                className="mt-0.5 h-4 w-4 accent-forest"
+                className="mt-0.5 h-4 w-4 accent-wine"
                 {...form.register('consentGiven')}
               />
               <span>
                 I consent to Madhyavarti Book Sellers using these details strictly to verify and
                 fulfil my privacy request, as described in the{' '}
-                <Link to="/privacy-policy" className="font-medium text-forest underline">
+                <Link to="/privacy-policy" className="font-medium text-wine underline">
                   Privacy Policy
                 </Link>
                 .

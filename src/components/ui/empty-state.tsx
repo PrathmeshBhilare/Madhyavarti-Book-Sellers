@@ -15,11 +15,11 @@ export function EmptyState({ icon: Icon, title, description, action, className }
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-xl border border-dashed border-stone-strong bg-ivory px-6 py-12 text-center',
+        'flex flex-col items-center justify-center rounded-xl border border-dashed border-stone-strong bg-white px-6 py-12 text-center',
         className,
       )}
     >
-      <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-parchment-deep text-warm-grey">
+      <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-soft-tint text-warm-grey">
         <Icon className="h-5 w-5" />
       </div>
       <h3 className="font-serif text-xl font-semibold text-charcoal">{title}</h3>

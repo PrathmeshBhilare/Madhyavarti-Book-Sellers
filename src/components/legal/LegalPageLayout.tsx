@@ -26,8 +26,7 @@ const LEGAL_PAGES = [
 ]
 
 /**
- * Reusable Heritage Modern layout for legal, privacy, and compliance pages
- * with breadcrumbs, table-of-contents anchors, and cross-document navigation.
+ * Reusable pure white + wine/marigold layout for legal, privacy, and compliance pages.
  */
 export function LegalPageLayout({
   title,
@@ -43,10 +42,10 @@ export function LegalPageLayout({
       <PageMeta title={title} description={metaDescription} />
 
       {/* Header & Breadcrumbs */}
-      <section className="border-b border-stone bg-ivory py-10 lg:py-14">
+      <section className="border-b border-stone bg-white py-10 lg:py-14">
         <div className="editorial-container">
           <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 text-xs text-warm-grey">
-            <Link to="/" className="hover:text-forest">
+            <Link to="/" className="hover:text-wine">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -56,11 +55,11 @@ export function LegalPageLayout({
           </nav>
 
           <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-burgundy">
-              <ShieldCheck className="h-3.5 w-3.5 text-forest" />
+            <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-wine">
+              <ShieldCheck className="h-3.5 w-3.5 text-wine" />
               {eyebrow}
             </p>
-            <h1 className="mt-2 font-serif text-4xl font-medium tracking-tight text-forest sm:text-5xl">
+            <h1 className="mt-2 font-serif text-4xl font-semibold tracking-tight text-charcoal sm:text-5xl">
               {title}
             </h1>
             <p className="mt-4 text-base leading-relaxed text-warm-grey">{summary}</p>
@@ -78,8 +77,8 @@ export function LegalPageLayout({
                 className={({ isActive }) =>
                   `shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium ${
                     isActive
-                      ? 'border-forest bg-forest text-ivory'
-                      : 'border-stone bg-parchment/70 text-charcoal'
+                      ? 'border-wine bg-wine text-white'
+                      : 'border-stone bg-offwhite text-charcoal'
                   }`
                 }
               >
@@ -91,13 +90,12 @@ export function LegalPageLayout({
       </section>
 
       {/* Body + Sticky Desktop Sidebar */}
-      <section className="editorial-container py-10 lg:py-14">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          {/* Desktop Sidebar */}
+      <section className="bg-white py-10 lg:py-14">
+        <div className="editorial-container grid grid-cols-1 gap-10 lg:grid-cols-12">
           <aside className="hidden lg:col-span-4 lg:block xl:col-span-3">
             <div className="sticky top-36 space-y-6">
-              <div className="rounded-2xl border border-stone bg-ivory p-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brass-ink">
+              <div className="rounded-2xl border border-stone bg-offwhite p-5">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-marigold-ink">
                   Legal Documents
                 </p>
                 <nav aria-label="Legal documents" className="mt-3 space-y-1">
@@ -108,8 +106,8 @@ export function LegalPageLayout({
                       className={({ isActive }) =>
                         `block rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                           isActive
-                            ? 'bg-forest text-ivory'
-                            : 'text-charcoal hover:bg-parchment'
+                            ? 'bg-wine text-white'
+                            : 'text-charcoal hover:bg-white'
                         }`
                       }
                     >
@@ -120,7 +118,7 @@ export function LegalPageLayout({
               </div>
 
               {sections.length > 0 ? (
-                <div className="rounded-2xl border border-stone bg-ivory p-5">
+                <div className="rounded-2xl border border-stone bg-offwhite p-5">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-warm-grey">
                     On This Page
                   </p>
@@ -129,7 +127,7 @@ export function LegalPageLayout({
                       <li key={sec.id}>
                         <a
                           href={`#${sec.id}`}
-                          className="block leading-snug text-warm-grey transition-colors hover:text-forest"
+                          className="block leading-snug text-warm-grey transition-colors hover:text-wine"
                         >
                           {sec.label}
                         </a>
@@ -141,9 +139,8 @@ export function LegalPageLayout({
             </div>
           </aside>
 
-          {/* Main Document Content */}
           <article className="lg:col-span-8 xl:col-span-9">
-            <div className="max-w-3xl space-y-8 rounded-2xl border border-stone bg-ivory p-6 sm:p-10">
+            <div className="max-w-3xl space-y-8 rounded-2xl border border-stone bg-white p-6 sm:p-10">
               {children}
             </div>
           </article>

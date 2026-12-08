@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="10" fill="#263C32" />
+  <rect width="64" height="64" rx="14" fill="#781D2B" />
   <path
     d="M14 19C14 17.8954 14.8954 17 16 17H29C30.6569 17 32 18.3431 32 20V47C32 45.8954 31.1046 45 30 45H16C14.8954 45 14 44.1046 14 43V19Z"
-    fill="#FFFDF8"
+    fill="#FFFFFF"
   />
   <path
     d="M50 19C50 17.8954 49.1046 17 48 17H35C33.3431 17 32 18.3431 32 20V47C32 45.8954 32.8954 45 34 45H48C49.1046 45 50 44.1046 50 43V19Z"
-    fill="#F3EFE5"
+    fill="#FAF8F6"
   />
-  <path d="M32 20V47" stroke="#263C32" stroke-width="2" />
-  <path d="M37 17V30L40 27.5L43 30V17" fill="#B39465" />
-  <path d="M19 25H27" stroke="#75433F" stroke-width="2" stroke-linecap="round" />
-  <path d="M19 31H26" stroke="#292923" stroke-width="1.6" stroke-linecap="round" opacity="0.55" />
+  <path d="M32 20V47" stroke="#781D2B" stroke-width="2" />
+  <path d="M37 17V30L40 27.5L43 30V17" fill="#E5A135" />
+  <path d="M19 25H27" stroke="#781D2B" stroke-width="2" stroke-linecap="round" />
+  <path d="M19 31H26" stroke="#241A18" stroke-width="1.6" stroke-linecap="round" opacity="0.55" />
 </svg>

@@ -22,9 +22,9 @@ interface BookCardProps {
 }
 
 /**
- * Heritage Modern Book Card:
- * Clean editorial 3:4 cover focus, refined rounded-xl surface, subtle hover lift,
- * second-hand condition badges, wishlist toggle, and rounded-full Add to Cart pill.
+ * Pure White + Deep Wine & Marigold Book Card:
+ * Crisp white card surface, warm off-white cover tray, 3:4 proportions,
+ * second-hand condition badges, wishlist toggle, and Add to Cart pill.
  */
 export function BookCard({ book, compact = false, className }: BookCardProps) {
   const { addItem } = useCart()
@@ -41,13 +41,12 @@ export function BookCard({ book, compact = false, className }: BookCardProps) {
   return (
     <article
       className={cn(
-        'group flex flex-col justify-between rounded-xl border border-stone/80 bg-ivory p-3.5 transition-all duration-300 hover:border-stone-strong hover:bg-white hover:shadow-[0_14px_34px_-18px_rgba(38,60,50,0.18)] sm:p-4',
+        'group flex flex-col justify-between rounded-xl border border-stone bg-white p-3.5 transition-all duration-300 hover:border-stone-strong hover:shadow-[0_14px_34px_-18px_rgba(120,29,43,0.16)] sm:p-4',
         className,
       )}
     >
       <div>
-        {/* Book Cover Frame */}
-        <div className="relative mb-4 overflow-hidden rounded-lg bg-parchment/75">
+        <div className="relative mb-4 overflow-hidden rounded-lg bg-offwhite">
           <Link
             to={`/books/${book.slug}`}
             className="flex aspect-[3/4] w-full items-center justify-center p-4 sm:p-5"
@@ -62,8 +61,8 @@ export function BookCard({ book, compact = false, className }: BookCardProps) {
                 className="h-full w-auto max-w-full rounded-xs object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03] book-cover-shadow"
               />
             ) : (
-              <div className="flex h-full w-full flex-col items-center justify-center rounded-md border border-stone bg-ivory p-4 text-center">
-                <span className="mb-2 h-px w-8 bg-brass" aria-hidden="true" />
+              <div className="flex h-full w-full flex-col items-center justify-center rounded-md border border-stone bg-white p-4 text-center">
+                <span className="mb-2 h-px w-8 bg-marigold" aria-hidden="true" />
                 <p className="font-serif text-base font-medium leading-snug text-charcoal line-clamp-3">
                   {book.title}
                 </p>
@@ -74,17 +73,15 @@ export function BookCard({ book, compact = false, className }: BookCardProps) {
             )}
           </Link>
 
-          {/* Top Left Badges: Second-hand Condition or Discount */}
           <div className="pointer-events-none absolute left-2.5 top-2.5 flex flex-col gap-1">
             {book.isSecondHand ? (
-              <Badge variant="brass">{CONDITION_LABEL[book.condition]}</Badge>
+              <Badge variant="marigold">{CONDITION_LABEL[book.condition]}</Badge>
             ) : null}
             {book.discountPercentage > 0 && !book.isSecondHand ? (
-              <Badge variant="burgundy">{book.discountPercentage}% Off</Badge>
+              <Badge variant="default">{book.discountPercentage}% Off</Badge>
             ) : null}
           </div>
 
-          {/* Wishlist Toggle */}
           <button
             type="button"
             onClick={() => void toggleWishlist(book.id, book.title)}
@@ -93,15 +90,14 @@ export function BookCard({ book, compact = false, className }: BookCardProps) {
             className={cn(
               'absolute right-2.5 top-2.5 flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-200 cursor-pointer',
               wishlisted
-                ? 'border-burgundy bg-burgundy text-ivory'
-                : 'border-stone bg-ivory/95 text-charcoal hover:border-forest hover:text-forest',
+                ? 'border-wine bg-wine text-white'
+                : 'border-stone bg-white/95 text-charcoal hover:border-wine hover:text-wine',
             )}
           >
             <Heart className={cn('h-4 w-4', wishlisted && 'fill-current')} />
           </button>
         </div>
 
-        {/* Metadata */}
         <div className="space-y-1">
           <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-muted-grey">
             {book.categoryName}
@@ -110,7 +106,7 @@ export function BookCard({ book, compact = false, className }: BookCardProps) {
           <h3 className="font-serif text-base font-medium leading-snug text-charcoal sm:text-[17px]">
             <Link
               to={`/books/${book.slug}`}
-              className="line-clamp-2 transition-colors hover:text-forest"
+              className="line-clamp-2 transition-colors hover:text-wine"
             >
               {book.title}
             </Link>
@@ -124,7 +120,6 @@ export function BookCard({ book, compact = false, className }: BookCardProps) {
         </div>
       </div>
 
-      {/* Price, Availability & Add Action */}
       <div className="mt-4 border-t border-stone pt-3">
         <div className="flex items-baseline justify-between gap-2">
           <div className="flex flex-wrap items-baseline gap-1.5">
@@ -140,7 +135,7 @@ export function BookCard({ book, compact = false, className }: BookCardProps) {
           <span
             className={cn(
               'text-[11px] font-medium',
-              inStock ? 'text-forest' : 'text-burgundy',
+              inStock ? 'text-marigold-ink' : 'text-wine',
             )}
           >
             {inStock ? 'In Stock' : 'Out of Stock'}
@@ -154,8 +149,8 @@ export function BookCard({ book, compact = false, className }: BookCardProps) {
           className={cn(
             'mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-full text-xs font-medium tracking-wide transition-all duration-200 cursor-pointer active:scale-[0.98]',
             inStock
-              ? 'bg-forest text-ivory hover:bg-forest-hover'
-              : 'bg-parchment-deep text-muted-grey cursor-not-allowed',
+              ? 'bg-wine text-white hover:bg-wine-hover'
+              : 'bg-soft-tint text-muted-grey cursor-not-allowed',
           )}
         >
           <ShoppingBag className="h-3.5 w-3.5" />

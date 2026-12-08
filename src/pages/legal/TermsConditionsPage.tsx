@@ -24,7 +24,7 @@ export function TermsConditionsPage() {
       sections={SECTIONS}
     >
       <section id="acceptance" className="space-y-3 scroll-mt-32">
-        <h2 className="font-serif text-2xl font-medium text-forest">1. Website Usage Terms</h2>
+        <h2 className="font-serif text-2xl font-medium text-wine">1. Website Usage Terms</h2>
         <p className="text-sm leading-relaxed text-charcoal">
           By accessing or using this website operated by <strong>Madhyavarti Book Sellers</strong>{' '}
           ({DEMO_STORE_SETTINGS.storeAddress}), you agree to comply with these Terms &amp;
@@ -39,7 +39,7 @@ export function TermsConditionsPage() {
       </section>
 
       <section id="products-pricing" className="space-y-3 border-t border-stone pt-7 scroll-mt-32">
-        <h2 className="font-serif text-2xl font-medium text-forest">
+        <h2 className="font-serif text-2xl font-medium text-wine">
           2. Product Information &amp; Pricing Accuracy
         </h2>
         <p className="text-sm leading-relaxed text-warm-grey">
@@ -65,7 +65,7 @@ export function TermsConditionsPage() {
       </section>
 
       <section id="orders-enquiries" className="space-y-3 border-t border-stone pt-7 scroll-mt-32">
-        <h2 className="font-serif text-2xl font-medium text-forest">
+        <h2 className="font-serif text-2xl font-medium text-wine">
           3. Book Ordering, Second-hand Books &amp; Wholesale Enquiries
         </h2>
         <ul className="list-disc space-y-2 pl-5 text-sm text-warm-grey">
@@ -94,7 +94,7 @@ export function TermsConditionsPage() {
         id="intellectual-property"
         className="space-y-3 border-t border-stone pt-7 scroll-mt-32"
       >
-        <h2 className="font-serif text-2xl font-medium text-forest">
+        <h2 className="font-serif text-2xl font-medium text-wine">
           4. Intellectual Property &amp; Copyright
         </h2>
         <p className="text-sm leading-relaxed text-warm-grey">
@@ -107,7 +107,7 @@ export function TermsConditionsPage() {
       </section>
 
       <section id="liability" className="space-y-3 border-t border-stone pt-7 scroll-mt-32">
-        <h2 className="font-serif text-2xl font-medium text-forest">5. Limitation of Liability</h2>
+        <h2 className="font-serif text-2xl font-medium text-wine">5. Limitation of Liability</h2>
         <p className="text-sm leading-relaxed text-warm-grey">
           To the fullest extent permitted under Indian law, Madhyavarti Book Sellers shall not be
           liable for indirect, incidental, or consequential damages arising from temporary website
@@ -118,7 +118,7 @@ export function TermsConditionsPage() {
       </section>
 
       <section id="changes" className="space-y-3 border-t border-stone pt-7 scroll-mt-32">
-        <h2 className="font-serif text-2xl font-medium text-forest">
+        <h2 className="font-serif text-2xl font-medium text-wine">
           6. Changes to Website &amp; Terms
         </h2>
         <p className="text-sm leading-relaxed text-warm-grey">
@@ -129,7 +129,7 @@ export function TermsConditionsPage() {
       </section>
 
       <section id="governing-law" className="space-y-3 border-t border-stone pt-7 scroll-mt-32">
-        <h2 className="font-serif text-2xl font-medium text-forest">
+        <h2 className="font-serif text-2xl font-medium text-wine">
           7. Applicable Indian Laws &amp; Jurisdiction
         </h2>
         <p className="text-sm leading-relaxed text-warm-grey">
@@ -144,11 +144,11 @@ export function TermsConditionsPage() {
         </p>
         <p className="pt-2 text-sm text-warm-grey">
           Questions about these terms may be directed via our{' '}
-          <Link to="/contact" className="font-medium text-forest underline">
+          <Link to="/contact" className="font-medium text-wine underline">
             Contact page
           </Link>{' '}
           or by calling{' '}
-          <a href="tel:7397860548" className="font-medium text-forest underline">
+          <a href="tel:7397860548" className="font-medium text-wine underline">
             {DEMO_STORE_SETTINGS.supportPhone}
           </a>
           .

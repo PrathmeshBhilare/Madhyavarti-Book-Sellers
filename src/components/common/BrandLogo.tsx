@@ -5,7 +5,7 @@ interface BrandLogoProps {
   className?: string
 }
 
-/** Refined Heritage Modern open-folio emblem & wordmark for Madhyavarti Book Sellers. */
+/** Refined open-folio emblem & wordmark in Deep Wine, White & Marigold. */
 export function BrandLogo({ variant = 'desktop', className }: BrandLogoProps) {
   const isCompact = variant === 'mobile'
 
@@ -17,19 +17,19 @@ export function BrandLogo({ variant = 'desktop', className }: BrandLogoProps) {
         aria-hidden="true"
         className={cn('shrink-0', isCompact ? 'h-8 w-8' : 'h-10 w-10')}
       >
-        <rect width="44" height="44" rx="11" fill="#263C32" />
+        <rect width="44" height="44" rx="11" fill="#781D2B" />
         <path
           d="M9 13C9 12.1716 9.67157 11.5 10.5 11.5H20C21.1046 11.5 22 12.3954 22 13.5V32.5C22 31.6716 21.3284 31 20.5 31H10.5C9.67157 31 9 30.3284 9 29.5V13Z"
-          fill="#FFFDF8"
+          fill="#FFFFFF"
         />
         <path
           d="M35 13C35 12.1716 34.3284 11.5 33.5 11.5H24C22.8954 11.5 22 12.3954 22 13.5V32.5C22 31.6716 22.6716 31 23.5 31H33.5C34.3284 31 35 30.3284 35 29.5V13Z"
-          fill="#F3EFE5"
+          fill="#FAF8F6"
         />
-        <path d="M22 13.5V32.5" stroke="#263C32" strokeWidth="1.5" />
-        <path d="M25.5 11.5V21L27.75 19.2L30 21V11.5" fill="#B39465" />
-        <path d="M12.5 17.5H18.5" stroke="#75433F" strokeWidth="1.4" strokeLinecap="round" />
-        <path d="M12.5 21.5H17.5" stroke="#292923" strokeWidth="1.2" strokeLinecap="round" opacity="0.55" />
+        <path d="M22 13.5V32.5" stroke="#781D2B" strokeWidth="1.5" />
+        <path d="M25.5 11.5V21L27.75 19.2L30 21V11.5" fill="#E5A135" />
+        <path d="M12.5 17.5H18.5" stroke="#781D2B" strokeWidth="1.4" strokeLinecap="round" />
+        <path d="M12.5 21.5H17.5" stroke="#241A18" strokeWidth="1.2" strokeLinecap="round" opacity="0.55" />
       </svg>
 
       <span className="flex flex-col">

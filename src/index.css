@@ -6,52 +6,52 @@
   --font-devanagari: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Heritage Modern Brand Palette */
-  --color-forest: #263C32;
-  --color-forest-hover: #1B2D25;
-  --color-forest-soft: #E9EFEA;
+  /* Pure White + Deep Wine, Marigold & Espresso Brand Palette (Zero Green / Zero Blue) */
+  --color-wine: #781D2B;
+  --color-wine-hover: #5E1520;
+  --color-wine-soft: #FBEFF1;
 
-  --color-parchment: #F3EFE5;
-  --color-parchment-deep: #EAE3D5;
-  --color-ivory: #FFFDF8;
+  --color-espresso: #241A18;
+  --color-espresso-soft: #F4EFEA;
 
-  --color-burgundy: #75433F;
-  --color-burgundy-hover: #5E3431;
-  --color-burgundy-soft: #F5EBE9;
+  --color-marigold: #E5A135;
+  --color-marigold-hover: #D48E22;
+  --color-marigold-soft: #FDF5E6;
+  --color-marigold-ink: #84540A;
 
-  --color-brass: #B39465;
-  --color-brass-soft: #F6EFE2;
-  --color-brass-ink: #6D542E;
+  --color-pure-white: #FFFFFF;
+  --color-offwhite: #FAF8F6;
+  --color-soft-tint: #F4EFEA;
 
-  --color-charcoal: #292923;
-  --color-warm-grey: #5E5954;
-  --color-muted-grey: #77716C;
+  --color-charcoal: #1E1A19;
+  --color-warm-grey: #635B57;
+  --color-muted-grey: #827A76;
 
-  --color-stone: #E6E0D4;
-  --color-stone-strong: #CFC6B5;
+  --color-stone: #EAE3DE;
+  --color-stone-strong: #D6CCC5;
 }
 
 @layer base {
   :root {
-    --background: #F3EFE5;
-    --foreground: #292923;
-    --card: #FFFDF8;
-    --card-foreground: #292923;
-    --popover: #FFFDF8;
-    --popover-foreground: #292923;
-    --primary: #263C32;
-    --primary-foreground: #FFFDF8;
-    --secondary: #EAE3D5;
-    --secondary-foreground: #292923;
-    --muted: #EAE3D5;
-    --muted-foreground: #5E5954;
-    --accent: #75433F;
-    --accent-foreground: #FFFDF8;
-    --destructive: #9E2A2B;
-    --destructive-foreground: #FFFDF8;
-    --border: #E6E0D4;
-    --input: #CFC6B5;
-    --ring: #263C32;
+    --background: #FFFFFF;
+    --foreground: #1E1A19;
+    --card: #FFFFFF;
+    --card-foreground: #1E1A19;
+    --popover: #FFFFFF;
+    --popover-foreground: #1E1A19;
+    --primary: #781D2B;
+    --primary-foreground: #FFFFFF;
+    --secondary: #FAF8F6;
+    --secondary-foreground: #1E1A19;
+    --muted: #F4EFEA;
+    --muted-foreground: #635B57;
+    --accent: #E5A135;
+    --accent-foreground: #1E1A19;
+    --destructive: #A61B2B;
+    --destructive-foreground: #FFFFFF;
+    --border: #EAE3DE;
+    --input: #D6CCC5;
+    --ring: #781D2B;
     --radius: 0.75rem;
   }
 
@@ -81,7 +81,7 @@
 
   body {
     margin: 0;
-    background-color: var(--background);
+    background-color: #FFFFFF;
     color: var(--foreground);
     font-family: var(--font-sans);
     line-height: 1.65;
@@ -105,7 +105,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #263C32;
+    outline: 2px solid #781D2B;
     outline-offset: 2px;
   }
 }
@@ -137,14 +137,14 @@
 
   .book-cover-shadow {
     box-shadow:
-      0 14px 28px -14px rgba(41, 41, 35, 0.28),
-      0 3px 8px rgba(41, 41, 35, 0.08);
+      0 14px 28px -14px rgba(36, 26, 24, 0.25),
+      0 3px 8px rgba(36, 26, 24, 0.08);
   }
 
   .editorial-photo-shadow {
     box-shadow:
-      0 26px 56px -28px rgba(38, 60, 50, 0.28),
-      0 6px 18px -6px rgba(41, 41, 35, 0.08);
+      0 26px 56px -28px rgba(120, 29, 43, 0.18),
+      0 6px 18px -6px rgba(36, 26, 24, 0.08);
   }
 
   .no-scrollbar::-webkit-scrollbar {

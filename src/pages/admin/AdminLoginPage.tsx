@@ -46,10 +46,10 @@ export function AdminLoginPage() {
   return (
     <>
       <PageMeta title="Admin Sign In" />
-      <div className="flex min-h-screen items-center justify-center bg-parchment px-4 py-12">
+      <div className="flex min-h-screen items-center justify-center bg-offwhite px-4 py-12">
         <Card className="w-full max-w-md border-stone-strong">
           <CardHeader className="text-center">
-            <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xs bg-forest text-ivory">
+            <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-wine text-white">
               <BookOpen className="h-5 w-5" />
             </div>
             <CardTitle className="text-2xl">Madhyavarti Staff Portal</CardTitle>
@@ -59,7 +59,7 @@ export function AdminLoginPage() {
           </CardHeader>
           <CardContent>
             {!isFirebaseLive ? (
-              <div className="mb-4 rounded-xs border border-brass/50 bg-brass-soft p-3 text-xs text-brass-ink">
+              <div className="mb-4 rounded-lg border border-marigold/50 bg-marigold-soft p-3 text-xs text-marigold-ink">
                 Connect Firebase credentials in <code>.env.local</code> to enable staff sign-in.
               </div>
             ) : null}
@@ -100,12 +100,12 @@ export function AdminLoginPage() {
             <div className="mt-5 space-y-2 text-center">
               <p className="text-[11px] text-warm-grey">
                 Staff access is subject to our{' '}
-                <Link to="/privacy-policy" className="text-forest underline">
+                <Link to="/privacy-policy" className="text-wine underline">
                   Privacy Policy
                 </Link>
                 .
               </p>
-              <Link to="/" className="inline-block text-xs font-medium text-warm-grey hover:text-forest">
+              <Link to="/" className="inline-block text-xs font-medium text-warm-grey hover:text-wine">
                 ← Back to Storefront
               </Link>
             </div>

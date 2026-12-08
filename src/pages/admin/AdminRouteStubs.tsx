@@ -24,7 +24,7 @@ export function AdminRouteStub({ title, phase, description }: AdminRouteStubProp
               <p className="mt-1 text-xs text-ink-muted">Record ID: {params.id}</p>
             ) : null}
           </div>
-          <Badge variant="brass">Scheduled: {phase}</Badge>
+          <Badge variant="marigold">Scheduled: {phase}</Badge>
         </div>
 
         <EmptyState

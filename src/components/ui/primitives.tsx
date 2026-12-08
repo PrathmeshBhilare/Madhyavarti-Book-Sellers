@@ -34,5 +34,5 @@ export const Separator = React.forwardRef<
 Separator.displayName = SeparatorPrimitive.Root.displayName
 
 export function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('animate-pulse rounded-xl bg-parchment-deep', className)} {...props} />
+  return <div className={cn('animate-pulse rounded-xl bg-soft-tint', className)} {...props} />
 }
